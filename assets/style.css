@@ -45,3 +45,12 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 48px;colo
 .posts h3{font-size:clamp(20px,2.4vw,24px);margin:6px 0 8px}
 .posts h3 a{text-decoration:none}
 .posts p{color:var(--soft);margin:0}
+.tblwrap{overflow-x:auto;max-width:820px;margin:8px 0 6px}
+.tbl{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}
+.tbl th{font-weight:600;color:var(--soft);font-size:14px}
+.tbl tr.base td{font-weight:600}
+.status{background:var(--mist);border-left:3px solid var(--green);padding:14px 18px;margin:24px 0 0;max-width:68ch;font-size:16px}
+ol.plain{padding-left:22px;margin:0 0 16px}
+ol.plain li{margin-bottom:8px;max-width:66ch}
