@@ -1,39 +1,339 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SametAtas · Research notes</title>
-<meta name="author" content="SametAtas">
-<meta name="description" content="Research notes by SametAtas, M.S. student in AI at National Taiwan University of Science and Technology.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<div class="site"><div class="wrap"><a href="./">SametAtas</a><nav><a href="./">Posts</a> · <a href="about/">About</a> · <a href="https://github.com/SametAtas">GitHub</a></nav></div></div>
-<header class="wrap">
-<h1>Research notes</h1>
-<p class="lead">I am an M.S. student in AI at National Taiwan University of Science and Technology. I write here about how I run my research and what I learn from it.</p>
-</header>
-<main class="wrap">
-<h2>Posts</h2>
-<ul class="posts">
-<li>
-<div class="date">December 2026</div>
-<h3><a href="posts/neural-counting/">Counting sheets with neural networks on cameras the model never saw</a></h3>
-<p>Interim results from neural models scored on camera setups they never trained on, and why I do not trust the best number yet.</p>
-</li>
-<li>
-<div class="date">December 2026</div>
-<h3><a href="posts/agent-research/">How I run research with several AI agents without fooling myself</a></h3>
-<p>Six rules for running computer vision research with several AI coding agents, and what happened when most new methods lost a fair test.</p>
-</li>
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin SEO -->
+
+
+
+
+
+<title>Abdulsamet Atas | Homepage</title>
+
+
+
+
+
+
+
+<meta property="og:locale" content="en">
+<meta property="og:site_name" content="Abdulsamet Atas">
+<meta property="og:title" content="Abdulsamet Atas">
+
+
+
+
+  <meta property="og:description" content="Computer vision and anomaly detection.">
+<meta name="description" content="Abdulsamet Atas, M.S. student in AI at Taiwan Tech in Taipei, working on computer vision and anomaly detection.">
+
+
+
+
+
+
+
+
+
+<!-- end SEO -->
+
+
+<meta name="HandheldFriendly" content="True">
+<meta name="MobileOptimized" content="320">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+<meta http-equiv="cleartype" content="on">
+
+    
+<meta name="msapplication-TileColor" content="#000000">
+<meta name="theme-color" content="#f8f6f2">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+
+
+<style>.pmedia{margin:6px 0 14px;max-width:560px}.pmedia .frame{aspect-ratio:16/9;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.45);border-radius:4px;display:grid;place-items:center;text-align:center;padding:14px;opacity:.85;font-size:.9em}.pmedia img,.pmedia video{width:100%;height:auto;display:block;border-radius:4px}.page__content li>em:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;font-size:.84em;opacity:.7;font-variant-numeric:tabular-nums;margin-right:.35em}.page__content h2+p>em:only-child{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;font-size:.8em;letter-spacing:.02em;opacity:.65}.pmedia .frame{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8em}body,.masthead,.greedy-nav,.page__content,.sidebar,.author__name,.page__content h1,.page__content h2,.page__content h3{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Helvetica Neue",Roboto,Arial,sans-serif}</style>
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body>
+
+    
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        <button><div class="navicon"></div></button>
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="#about-me">Abdulsamet Atas</a></li>
+          
+            <li class="masthead__menu-item"><a href="#news">News</a></li>
+          
+            <li class="masthead__menu-item"><a href="#projects">Projects</a></li>
+          
+            <li class="masthead__menu-item"><a href="#posts">Posts</a></li>
+          
+            <li class="masthead__menu-item"><a href="#education">Education</a></li>
+          
+            <li class="masthead__menu-item"><a href="#work-experience">Experience</a></li>
+          
+        </ul>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch between light and dark mode" title="Light or dark mode"><span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
+    </div>
+  </div>
+</div>
+
+    <div id="main" role="main">
+      
+  <div class="sidebar sticky">
+  
+
+<div itemscope itemtype="http://schema.org/Person" class="profile_box">
+
+  <div class="author__avatar">
+    <img src="images/avatar.svg" class="author__avatar" alt="Abdulsamet Atas">
+  </div>
+
+  <div class="author__content">
+    <h3 class="author__name">Abdulsamet Atas</h3>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <!-- <button class="btn btn--inverse">More Info & Contact</button> -->
+    <ul class="author__urls social-icons">
+      
+        <li><div style="white-space: normal; margin-bottom: 1em;">Computer vision and anomaly detection.</div></li>
+      
+      
+        <li><i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> Taipei, Taiwan</li>
+      
+      
+        <li><a target="_blank" rel="noopener" href="https://www.ntust.edu.tw"><i class="fas fa-fw fa-university" aria-hidden="true"></i> Taiwan Tech</a></li>
+      
+      
+      
+      
+       
+      
+      
+      
+      
+        <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/abdulsamet-atas-38bb8621a"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+      
+      
+      
+      
+      
+      
+      
+        <li><a target="_blank" rel="noopener" href="https://github.com/SametAtas"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+      
+      
+        <li><a target="_blank" rel="noopener" href="https://huggingface.co/Samet-Atas"><svg class="icon-hf" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10.5" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/><path d="M8.5 12.5c1.2 2.2 5.8 2.2 7 0z"/><ellipse cx="5" cy="18.5" rx="2.8" ry="2" transform="rotate(-30 5 18.5)"/><ellipse cx="19" cy="18.5" rx="2.8" ry="2" transform="rotate(30 19 18.5)"/></svg> Hugging Face</a></li>
+      
+      
+        <li><a target="_blank" rel="noopener" href="https://www.kaggle.com/jamessdev"><i class="fab fa-fw fa-kaggle" aria-hidden="true"></i> Kaggle</a></li>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </ul>
+      <div class="author__urls_sm">
+      
+      
+      
+       
+      
+      
+      
+      
+        <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/abdulsamet-atas-38bb8621a" aria-label="LinkedIn"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i></a>
+      
+      
+      
+      
+      
+      
+      
+        <a target="_blank" rel="noopener" href="https://github.com/SametAtas" aria-label="GitHub"><i class="fab fa-fw fa-github" aria-hidden="true"></i></a>
+      
+      
+        <a target="_blank" rel="noopener" href="https://huggingface.co/Samet-Atas" aria-label="Hugging Face"><svg class="icon-hf" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10.5" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/><path d="M8.5 12.5c1.2 2.2 5.8 2.2 7 0z"/><ellipse cx="5" cy="18.5" rx="2.8" ry="2" transform="rotate(-30 5 18.5)"/><ellipse cx="19" cy="18.5" rx="2.8" ry="2" transform="rotate(30 19 18.5)"/></svg></a>
+      
+      
+        <a target="_blank" rel="noopener" href="https://www.kaggle.com/jamessdev" aria-label="Kaggle"><i class="fab fa-fw fa-kaggle" aria-hidden="true"></i></a>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+  </div>
+</div>
+
+  
+  </div>
+
+    
+      <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+        <meta itemprop="headline" content="">
+        <div class="page__inner-wrap">
+          <section class="page__content" itemprop="text">
+            <p><span class="anchor" id="about-me"></span>
+I am an M.S. student at the Graduate Institute of AI Interdisciplinary Technology, National Taiwan University of Science and Technology (Taiwan Tech), in Taipei. My research area is anomaly detection. Outside that, I want to work in machine learning engineering, applied research and embedded systems.</p>
+
+<p>I have built AI projects on small embedded devices and with language models. Right now I mostly work on a computer vision project that counts thin metal sheets from photos, and on <a target="_blank" rel="noopener" href="https://github.com/SametAtas/rein">rein</a>, an open source guardrail for code written by AI.</p>
+
+<p>Before Taiwan I studied Computer Engineering at Mersin University in Turkey, spent an Erasmus semester in Poland, and worked as a frontend developer.</p>
+
+<h1 id="news">News</h1>
+<ul>
+  <li><em>2026.12</em>: New post: <a href="posts/neural-counting/">Counting sheets with neural networks on cameras the model never saw</a></li>
+  <li><em>2026.12</em>: New post: <a href="posts/agent-research/">How I run research with several AI agents without fooling myself</a></li>
+  <li><em>2026.02</em>: I started my M.S. at Taiwan Tech in Taipei.</li>
 </ul>
-</main>
-<footer>
-<div class="wrap">SametAtas · <a href="https://github.com/SametAtas">github.com/SametAtas</a></div>
-</footer>
-</body>
+
+<h1 id="projects">Projects</h1>
+
+<h2 id="counting-thin-metal-sheets">Counting thin metal sheets from one photo</h2>
+
+<p><em>Research project</em></p>
+
+<p>An industry project. I compare classical vision counters with neural models and test them on cameras left out of training.</p>
+
+<p>Posts: <a href="posts/agent-research/">How I run it</a> · <a href="posts/neural-counting/">Neural models</a></p>
+
+<hr />
+
+<h2 id="rein">rein: a guardrail for AI-written code</h2>
+
+<p><em>Open source project</em></p>
+
+<p>A deterministic guardrail for code written by AI, with no language model inside. It comes as a CLI, an MCP server, a GitHub Action and a VS Code extension.</p>
+
+<p><a target="_blank" rel="noopener" href="https://github.com/SametAtas/rein">Code</a></p>
+
+<hr />
+
+<h2 id="salad-reproduction">SALAD reproduction</h2>
+
+<p><em>Course project</em></p>
+
+<p>With one classmate, I reproduced SALAD, an anomaly detection method from ICCV 2025, in PyTorch. I wrote the weighted score fusion, top k pooling and result logging.</p>
+
+<hr />
+
+<h2 id="automated-essay-grader">Automated essay grader</h2>
+
+<p><em>NLP project</em></p>
+
+<p>A DeBERTa v3 model combined with linguistic features to grade English essays. I trained it with co-teaching because the human scores were noisy and graders often disagreed.</p>
+
+<hr />
+
+<h2 id="assistant-for-people-with-visual-impairment">Assistant for people with visual impairment</h2>
+
+<p><em>Edge AI project</em></p>
+
+<p>Real time object recognition that runs fully on the device for privacy. A Windows host handles the camera and speech, and an ARM64 Linux guest under QEMU runs TensorFlow Lite.</p>
+
+<hr />
+
+<h2 id="line-following-robot">Line following robot</h2>
+
+<p><em>Embedded project</em></p>
+
+<p>A PID controller on an Arduino Uno, with sensor thresholds that adapt to changing light and floor surfaces.</p>
+
+<hr />
+
+<h2 id="cofacts">Cofacts</h2>
+
+<p><em>Open source contribution</em></p>
+
+<p>A merged pull request in Cofacts, an open source fact checking project in Taiwan.</p>
+
+<h1 id="posts">Posts</h1>
+
+<h2 id="counting-sheets-with-neural-networks-on-cameras-the-model-never-saw"><a href="posts/neural-counting/">Counting sheets with neural networks on cameras the model never saw</a></h2>
+
+<p><em>Published December 2026</em></p>
+
+<p>Interim results from neural models that count thin metal sheets from one photo, scored on camera setups they never trained on.</p>
+
+<hr />
+
+<h2 id="how-i-run-research-with-several-ai-agents-without-fooling-myself"><a href="posts/agent-research/">How I run research with several AI agents without fooling myself</a></h2>
+
+<p><em>Published December 2026</em></p>
+
+<p>Six rules for running computer vision research with several AI coding agents, and what happened when most new methods lost a fair test.</p>
+
+<h1 id="honors-and-awards">Honors and Awards</h1>
+<ul>
+  <li><em>2026.10</em> NTUST certificate for English medium instruction teaching assistants</li>
+</ul>
+
+<h1 id="education">Education</h1>
+<ul>
+  <li><em>2026.02 to now</em>, M.S., Graduate Institute of AI Interdisciplinary Technology, National Taiwan University of Science and Technology, Taipei.</li>
+  <li><em>2023.10 to 2024.02</em>, Erasmus exchange in Computer Science, Czestochowa University of Technology, Poland.</li>
+  <li><em>2019.08 to 2025.04</em>, Computer Engineering, Mersin University, Turkey.</li>
+</ul>
+
+<h1 id="work-experience">Work Experience</h1>
+<ul>
+  <li><em>2024.12 to 2025.02</em>, Frontend developer, Worgin. React and TypeScript features for a production ERP system, including its leave request module.</li>
+</ul>
+
+
+          </section>
+        </div>
+      </article>
+    </div>
+
+    <div class="page__footer"><footer><div class="page__footer-copyright">Abdulsamet Atas · <a href="https://github.com/SametAtas">github.com/SametAtas</a></div></footer></div>
+
+    <script src="assets/js/main.min.js"></script>
+<script>(function(){var bs=document.querySelectorAll('.theme-toggle');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){var h=document.documentElement,t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}})}})();</script>
+
+
+  </body>
 </html>
