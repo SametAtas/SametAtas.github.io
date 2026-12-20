@@ -9,6 +9,8 @@ My personal site, served with GitHub Pages at https://sametatas.github.io.
 - `assets/css/main.css`: styles for the home page
 - `assets/style.css`: styles for the posts and the 404 page
 - `404.html`: page shown for a missing address
+- `images/`: pictures for the home page and the posts
+- `about/index.html`: sends old About links to the home page
 
 To add a post, make a new folder under `posts/` and add one entry to the Posts section in `index.html`.
 
