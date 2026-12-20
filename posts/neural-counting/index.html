@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting sheets with neural networks on cameras the model never saw</title>
+<meta name="author" content="SametAtas">
+<meta name="description" content="Interim results from neural models that count thin metal sheets from one photo, scored on camera setups they never trained on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="site"><div class="wrap"><a href="../../">SametAtas</a><nav><a href="../../">Posts</a> · <a href="../../about/">About</a> · <a href="https://github.com/SametAtas">GitHub</a></nav></div></div>
+<header class="wrap">
+<h1>Counting sheets with neural networks on cameras the model never saw</h1>
+<p class="by">By <a href="https://github.com/SametAtas">SametAtas</a> · M.S. student in AI, National Taiwan University of Science and Technology · December 2026</p>
+<p class="lead">This is the second post on one computer vision project: counting thin metal sheets in a stack from one side photo. The <a href="../agent-research/">first post</a> covered how I run the research with several AI agents. This one is about the neural models. The best runs count 176 of 187 photos exactly on cameras they never trained on, but I do not trust that number yet.</p>
+<p class="status"><b>Status:</b> these are interim results from runs on December 17 and 18, 2026. I have not yet done a clean retrain or a test on new photos with an independent count.</p>
+</header>
+<main class="wrap">
+
+<h2>The setup</h2>
+<p>A sheet is 0.1 or 0.2 mm thick, and the labels are hand counts. The neural models use the same front end as the newest classical counter. That front end straightens the stack and corrects the bow of the sheets before any model sees the image.</p>
+<p>The models were judged on 187 photos from three camera setups: 73, 64 and 50 photos. Each setup was held out in turn, so every score comes from a camera the model never trained on. A photo counts as correct only when the count equals the label exactly.</p>
+
+<h2>Results by camera</h2>
+<div class="tblwrap">
+<table class="tbl">
+<thead><tr><th>Run</th><th>Camera A (73)</th><th>Camera B (64)</th><th>Camera C (50)</th><th>Total (187)</th></tr></thead>
+<tbody id="runs"></tbody>
+</table>
+</div>
+<p class="note">Exact counts per held-out camera setup. Eight ablation runs scored between 147 and 166 in total.</p>
+<p>On camera C, most runs count 49 of 50. Almost all of the difference between models comes from cameras A and B.</p>
+
+<h2>Random seeds move the score more than versions do</h2>
+<p>The best model trained with three random seeds scored 176, 166 and 159 when each seed counted alone. That spread of 17 photos is wider than the gap between any two of the top versions. Letting the three seeds vote gave 174 in the first run and 176 in a later recheck with slightly different test settings.</p>
+<div class="bars" id="seeds"></div>
+<p class="note">One model, three training seeds, exact counts out of 187.</p>
+<p>So I treat a difference of a few photos between two versions as noise until it holds across seeds.</p>
+
+<h2>Two ideas that did not help</h2>
+<p><b>Flip averaging.</b> Averaging each prediction with a mirrored copy of the image is usually a safe improvement. On the attention model it dropped the total from 176 to 166, and most of the loss was on camera B (60 to 53). I do not know why yet. A frame by frame test of it comes before the retrain.</p>
+<p><b>Synthetic data.</b> Trained on synthetic images alone, the model counted 28 of 187. Mixed in at 30% beside real photos, it reached 169, still below the best runs.</p>
+
+<h2>The ceiling at 244</h2>
+<p>On a separate check set of 284 frames, almost every run stopped at exactly 244, across architectures, losses and seeds. That pointed me at the labels.</p>
+<p>Two checks suggest some labels are off. On one group of 40 frames, two methods built on different ideas each counted one sheet more than the label on all 40. In another scene the images show about 105 lines where the hand count says 100. These stacks need a physical recount before any model trains on them.</p>
+
+<h2>Bugs the audit found</h2>
+<p>A read only audit of the training code found four problems. Every model above was trained before any of the four was fixed.</p>
+<ul class="plain">
+<li>One input was normalised over padded windows in training and over full images in evaluation. The same pixels came out 1.20 to 1.29 times larger in training.</li>
+<li>An epoch counter did not reach the data loader's workers, so each run trained on 2,048 fixed samples repeated 35 times instead of 71,680 varied ones.</li>
+<li>One alignment mode skipped the bow correction when the first pass counted 7 sheets or fewer. It cost one photo on camera C.</li>
+<li>An agent explained a drop in accuracy by saying a model "was not trained with flips". The code flips half of the real training samples, so that explanation was wrong.</li>
+</ul>
+
+<h2>Results that are not held out</h2>
+<p>One result looks strong but does not count as held out. Models that never trained on camera A scored up to 69 of 73 there, and the newest classical counter 68. But the shared front end was tuned while an agent looked at those photos.</p>
+
+<h2>What comes next</h2>
+<ol class="plain">
+<li>Stop tuning on the 646 labelled images I already have.</li>
+<li>Recount the doubtful stacks, change a label only on physical evidence, and report results with both the original and the corrected labels.</li>
+<li>Fix the four bugs and replace the shared front end with one that never saw a label.</li>
+<li>Run one clean retrain, about 42 training jobs across the pipeline's three stages.</li>
+<li>Weigh each new stack against a reference of 10 sheets before photographing it, so the count comes from outside every method. Then compare the retrained model once against the best classical counters on those photos.</li>
+</ol>
+<p>I will post the result of that test, good or bad.</p>
+
+<h2>Limits</h2>
+<p>The data set is small: 187 photos from three camera setups. The labels are uncertain in a few scenes. The agents looked at some sets while building methods, so I list those numbers separately above.</p>
+</main>
+
+<footer>
+<div class="wrap">SametAtas · <a href="https://github.com/SametAtas">github.com/SametAtas</a></div>
+</footer>
+
+<script>
+{
+const runs=[["Best model, three seeds voting",68,60,48,1],["Attention model",67,60,49],["Attention, reweighted loss",64,60,49],["Real plus 30% synthetic data",62,58,49],["Attention with flip averaging",66,53,47],["Newer attention model",59,57,49],["First model, three seeds voting",60,52,49],["Synthetic data only",8,10,10]];
+document.getElementById("runs").innerHTML=runs.map(([l,a,b,c,base])=>`<tr${base?' class="base"':""}><td>${l}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${a+b+c}</td></tr>`).join("");
+const seeds=[["Seed 1",176],["Seed 2",166],["Seed 3",159]];
+document.getElementById("seeds").innerHTML=seeds.map(([l,n])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill" style="width:${(n/187*100).toFixed(1)}%"></div></div><span class="n">${n}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
