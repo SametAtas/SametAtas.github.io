@@ -1,5 +1,12 @@
-# How I run research with several AI agents without fooling myself
+# SametAtas.github.io
 
-A short write-up on running computer vision research with several AI coding agents: pre-registration, code frozen by hash, locked test sets and paired McNemar tests.
+Research notes by SametAtas, served with GitHub Pages at https://sametatas.github.io.
 
-The page is a single file, `index.html`, served with GitHub Pages.
+## Layout
+
+- `index.html`: home page with the list of posts
+- `posts/<name>/index.html`: one folder per post
+- `assets/style.css`: shared style for every page
+- `404.html`: page shown for a missing address
+
+To add a post, make a new folder under `posts/` and add one entry to the list in `index.html`.
