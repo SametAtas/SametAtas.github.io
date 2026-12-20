@@ -57,7 +57,9 @@
 <section>
 <h2>The problem</h2>
 <p>The task comes from an industrial partner: count thin metal sheets in a stack from one side photo. A sheet is 0.1 or 0.2 mm thick, so in our photos a 0.1 mm sheet is a faint line about ten pixels tall. The labels are hand counts. Almost every error is one sheet at the top or bottom of the stack, where the counter has to decide whether an edge belongs to the stack or to the fixture under it.</p>
+<figure class="fig"><img src="../../images/posts/stack-wave.jpg" alt="A side photo of a stack next to a plot of its brightness, one value per row" width="1600" height="900" loading="lazy"><figcaption>Seen from the side, each dark groove between two sheets is one boundary. To find them, the counter reads the brightness of every row of the photo.</figcaption></figure>
 <p>One honest caveat: an off-by-one error is a small mistake in the image but still a wrong count. A wrong count that the counter accepts does more harm than one it holds for a person to check, so the counter also decides whether to accept or hold each result.</p>
+<figure class="fig fig2"><img src="../../images/posts/accepted-100.jpg" alt="Counter output for a 100 sheet stack, every sheet tagged, verdict accepted" width="1256" height="930" loading="lazy"><img src="../../images/posts/held-84.jpg" alt="Counter output for an 85 sheet stack, 84 tagged, verdict review required" width="1256" height="1274" loading="lazy"><figcaption>Left: the counter found all 100 sheets of a 0.1 mm stack and accepted the count. Right: it found 84 of 85 on a 0.2 mm stack, missed the bottom sheet and held the result for a person to check.</figcaption></figure>
 </section>
 <section>
 <h2>How the agents work</h2>
