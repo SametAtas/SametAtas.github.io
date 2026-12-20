@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="rein reviewing a file and returning a BLOCK verdict">
+<title>rein reviewing a file and returning a BLOCK verdict</title>
+<defs><clipPath id="r"><rect width="320" height="200" rx="10"/></clipPath></defs>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.l{opacity:0;animation:show 6s steps(1) infinite}
+.l2{animation-delay:.8s}.l3{animation-delay:1.3s}.l4{animation-delay:1.8s}.l5{animation-delay:2.3s}.l6{animation-delay:3s}
+@keyframes show{0%{opacity:1}92%{opacity:1}100%{opacity:0}}
+.l1{opacity:1;animation:none}
+@media (prefers-reduced-motion: reduce){.l{opacity:1;animation:none!important}}
+</style>
+<g clip-path="url(#r)"><rect width="320" height="200" fill="#141a28"/>
+<rect width="320" height="26" fill="#0f1422"/>
+<circle cx="16" cy="13" r="4" fill="#56648A"/><circle cx="30" cy="13" r="4" fill="#56648A"/><circle cx="44" cy="13" r="4" fill="#56648A"/>
+<text class="l l1" x="16" y="54" fill="#efece6">$ rein review app.py</text>
+<text class="l l2" x="16" y="82" fill="#ff8a7a">[CRITICAL]</text>
+<text class="l l3" x="16" y="100" fill="#efece6" fill-opacity=".75">secret.aws-access-key</text>
+<text class="l l4" x="16" y="124" fill="#f0a35e">[HIGH]</text>
+<text class="l l5" x="16" y="142" fill="#efece6" fill-opacity=".75">security.eval-exec</text>
+<text class="l l6" x="16" y="176" fill="#efece6">Verdict: <tspan fill="#ff8a7a" font-weight="700">BLOCK</tspan></text>
+</g></svg>
