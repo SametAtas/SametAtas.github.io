@@ -101,3 +101,5 @@ footer{border-top:1px solid var(--line);font-size:.9em}
 :root[data-theme=dark] .theme-toggle .ic-moon{display:none}
 
 .fig{margin:1.6em 0}.fig img{display:block;width:100%;height:auto;border-radius:6px}.fig figcaption{color:var(--soft);margin-top:8px}.fig2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.fig2 figcaption{grid-column:1/-1;margin-top:0}@media(max-width:600px){.fig2{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar .wrap{flex-wrap:nowrap;overflow-x:auto;gap:16px;white-space:nowrap;scrollbar-width:none}.topbar .wrap::-webkit-scrollbar{display:none}.topbar .wrap>*{flex:none}.topbar a.home{margin-right:4px}.topbar .theme-toggle{position:sticky;right:0;background:var(--bg)}.tbl{font-size:.9em}.tbl th:first-child,.tbl td:first-child{min-width:9.5em}}
+@media(max-width:480px){.topbar a[href$="#education"],.topbar a[href$="#work-experience"]{display:none}}
