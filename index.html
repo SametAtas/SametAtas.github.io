@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I run research with several AI agents without fooling myself</title>
+<meta name="claude:search" content="A research blog post about running computer vision experiments with several AI coding agents under strict rules: pre-registration, code frozen by hash, locked test sets and paired McNemar tests. It reads like a short workshop paper with a workflow diagram, result bars and a key figure. Also a portfolio or project page.">
+<meta name="author" content="SametAtas">
+<meta name="description" content="Six rules for running computer vision research with several AI coding agents, and what happened when most new methods lost a fair test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4a4f57,#a9bab0);--green:#00a862;--mist:light-dark(#eafaf2,#0f2219);--line:light-dark(#dfe5e1,#1f3a2c);--bar:light-dark(#c9d3cd,#2c4a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);max-width:18ch}
+h2{font-size:clamp(24px,3vw,30px);margin:56px 0 14px}
+p{margin:0 0 16px;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--green);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px}
+.by{color:var(--soft);font-size:15px;margin-top:16px}
+.lead{font-size:clamp(18px,2vw,21px);margin-top:22px;max-width:62ch}
+.hero{background:var(--mist);border-block:1px solid var(--line);padding:28px 0}
+.hero .scroll{overflow-x:auto}.hero svg{width:100%;min-width:760px;height:auto;display:block}
+.hero figcaption{color:var(--soft);font-size:14px;margin-top:10px;max-width:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+ol.rules{padding-left:22px;margin:0}
+ol.rules li{margin-bottom:12px;max-width:66ch}
+ol.rules b{font-weight:600}
+.band{background:var(--green);color:#fff;margin:40px 0 0;padding:30px 0}
+.band .nums{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-end}
+.band .big{font:600 clamp(44px,7vw,72px)/1 "Space Grotesk",sans-serif}
+.band .lab{font-size:15px;max-width:30ch;margin-top:6px}
+.band p{color:#fff;margin:22px 0 0;font-size:16px}
+.bars{margin:8px 0 6px;display:grid;gap:10px;max-width:720px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.track{height:22px;background:var(--mist);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--bar)}
+.row.base .fill{background:var(--green)}
+.row .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.note{color:var(--soft);font-size:14px}
+ul.plain{padding-left:20px;margin:0 0 16px}
+ul.plain li{margin-bottom:8px;max-width:66ch}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 48px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>How I run research with several AI agents without fooling myself</h1>
+<p class="by">By <a href="https://github.com/SametAtas">SametAtas</a> · M.S. student in AI, National Taiwan University of Science and Technology · December 2026</p>
+<p class="lead">Over the last few weeks I ran several AI coding agents on one computer vision problem. They produced new counting methods faster than I could check them. A few simple rules kept the results trustworthy. Under those rules, most of the new methods lost to the counter I already had.</p>
+</header>
+
+<figure class="hero" style="margin:0">
+<div class="wrap">
+<div class="scroll"><svg viewBox="0 0 1200 300" role="img" aria-labelledby="wf-t">
+<title id="wf-t">Workflow: each agent works in its own folder, then a method passes through pre-registration, a hash freeze, one run on a locked set and a paired test before it reaches the clean branch</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="Inter,sans-serif" font-size="17" fill="currentColor" stroke="none">
+<g stroke="currentColor" stroke-width="1.5" fill="none">
+<rect x="10" y="30" width="190" height="64" rx="8"/>
+<rect x="10" y="118" width="190" height="64" rx="8"/>
+<rect x="10" y="206" width="190" height="64" rx="8"/>
+<rect x="270" y="98" width="190" height="104" rx="8"/>
+<rect x="510" y="98" width="190" height="104" rx="8"/>
+<rect x="750" y="98" width="190" height="104" rx="8"/>
+<rect x="990" y="98" width="200" height="104" rx="8" stroke="#00a862" stroke-width="3"/>
+<path d="M200 62 C235 62 235 150 268 150" marker-end="url(#ar)"/>
+<path d="M200 150 L268 150" marker-end="url(#ar)"/>
+<path d="M200 238 C235 238 235 150 268 150" marker-end="url(#ar)"/>
+<path d="M460 150 L508 150" marker-end="url(#ar)"/>
+<path d="M700 150 L748 150" marker-end="url(#ar)"/>
+<path d="M940 150 L988 150" marker-end="url(#ar)"/>
+</g>
+<text x="105" y="58" text-anchor="middle" font-weight="600">Agent A</text><text x="105" y="80" text-anchor="middle" font-size="14">own folder</text>
+<text x="105" y="146" text-anchor="middle" font-weight="600">Agent B</text><text x="105" y="168" text-anchor="middle" font-size="14">own folder</text>
+<text x="105" y="234" text-anchor="middle" font-weight="600">Agent C</text><text x="105" y="256" text-anchor="middle" font-size="14">own folder</text>
+<text x="365" y="138" text-anchor="middle" font-weight="600">Pre-register</text><text x="365" y="162" text-anchor="middle" font-size="14">metric, settings,</text><text x="365" y="180" text-anchor="middle" font-size="14">pass bar in writing</text>
+<text x="605" y="138" text-anchor="middle" font-weight="600">Freeze by hash</text><text x="605" y="162" text-anchor="middle" font-size="14">SHA-256 of the code</text><text x="605" y="180" text-anchor="middle" font-size="14">before the test</text>
+<text x="845" y="138" text-anchor="middle" font-weight="600">Locked set, once</text><text x="845" y="162" text-anchor="middle" font-size="14">paired McNemar test</text><text x="845" y="180" text-anchor="middle" font-size="14">on the same frames</text>
+<text x="1090" y="138" text-anchor="middle" font-weight="600">Clean branch</text><text x="1090" y="162" text-anchor="middle" font-size="14">only if it passes,</text><text x="1090" y="180" text-anchor="middle" font-size="14">committed by me</text>
+</g>
+</svg></div>
+<figcaption>Agents can write any code they like in their own folders. A method reaches my branch only after it passes a test whose rules were written down first.</figcaption>
+</div>
+</figure>
+
+<main class="wrap">
+<div class="cols">
+<section>
+<h2>The problem</h2>
+<p>The task comes from an industrial partner: count thin metal sheets in a stack from one side photo. A sheet is 0.1 or 0.2 mm thick, so in our photos a 0.1 mm sheet is a faint line about ten pixels tall. The labels are hand counts. Almost every error is one sheet at the top or bottom of the stack, where the counter has to decide whether an edge belongs to the stack or to the fixture under it.</p>
+<p>One honest caveat: an off-by-one error is small in pixels and large in meaning. A wrong count that the counter accepts does more harm than one it holds for a person to check, so the counter also decides whether to accept or hold each result.</p>
+</section>
+<section>
+<h2>How the agents work</h2>
+<p>I use more than one agent on the project (Claude Code and Gemini, and I tried a Hermes agent that did not work out). Each agent works in its own experiment folder and may not edit another agent's experiments. My branch of the repository stays clean: a change goes in only after it passes the rules below, and it is committed under my name.</p>
+</section>
+</div>
+
+<h2>Six rules</h2>
+<ol class="rules">
+<li><b>Write the decision rule before the run.</b> A pre-registration file records the metric, the fixed settings and the pass bar. One example bar: at least 8 more exact counts than the current counter, an exact McNemar p below 0.05, and no drop in counts within one sheet.</li>
+<li><b>Freeze the code before opening held-out data.</b> The SHA-256 hashes of the counting and analysis scripts go into the record first, so nothing can be tuned after the test.</li>
+<li><b>Open a locked test set once.</b> After one run the set is spent, and a later method needs new photos for a fair test.</li>
+<li><b>Compare versions on the same frames.</b> Raw accuracy hides which frames changed, so I count the frames only one version gets right and test that split with an exact McNemar test.</li>
+<li><b>Check an agent's explanation against the code.</b> A plausible reason for a result is a hypothesis until someone reads the code that produced it.</li>
+<li><b>Check the label before tuning the model.</b> When methods built on different ideas all disagree with a label in the same way, the label is the first suspect.</li>
+</ol>
+
+<h2>What happened</h2>
+<p>Four pre-registered alternatives to the current counter, judged on 169 development frames. None beat it, so none reached the confirmation set.</p>
+<div class="bars" id="bars"></div>
+<p class="note">Exact counts out of 169 development frames.</p>
+</main>
+
+<section class="band">
+<div class="wrap">
+<div class="nums">
+<div><div class="big">246 vs 268</div><div class="lab">exact counts on 310 locked frames: a new physics counter built by one agent, against the best existing version</div></div>
+<div><div class="big">2 vs 24</div><div class="lab">frames only the new counter got right, against frames only the old one got right (McNemar p 0.00001)</div></div>
+</div>
+<p>The new counter was frozen by hash before the locked frames were opened, and run on them once.</p>
+</div>
+</section>
+
+<main class="wrap">
+<p style="margin-top:28px">The physics counter lost for reasons I could see in the images: it sometimes locked onto twice the sheet thickness and counted half the sheets, and a ruler in view gave a stronger repeating pattern than the sheets. Some of its ideas held up, and they are now notes for the next version.</p>
+<p>On a new set of 73 photos, versions never tuned on it got up to 63 exact. A newer physics version and the neural models share a front end that was tuned while an agent looked at this set; they got up to 68 and 69, so those numbers are not a clean test.</p>
+
+<h2>The deep learning side</h2>
+<p>The neural models were judged on 187 photos from three camera setups (73, 64 and 50 photos). Each setup was held out in turn, so a model was always scored on a camera it had never trained on. The best runs counted 176 of 187 exactly, about 94%.</p>
+<div class="bars" id="dlbars"></div>
+<p class="note">Exact counts out of 187 photos from cameras each model never trained on.</p>
+<p>Two smaller results changed how I read that chart. The same model trained with three different random seeds scored 176, 166 and 159, so a gap of a few photos between two versions says little. Averaging each prediction with a flipped copy of the image, which sounds like a safe improvement, dropped one model from 176 to 166.</p>
+<p>On a separate check set of 284 frames, almost every run stopped at exactly 244. That flat ceiling is what pointed me at the labels, which the next part covers.</p>
+<h3 style="font-size:21px;margin:32px 0 12px">The audit found three problems the earlier reports had missed</h3>
+<ul class="plain">
+<li>One agent explained a drop in accuracy by saying a model "was not trained with flips". The code flips half of the real training samples, so that explanation was wrong.</li>
+<li>A normalisation step ran on padded windows in training and on full images in evaluation. The same pixels came out 1.20 to 1.29 times larger in training.</li>
+<li>An epoch counter did not reach the data loader's workers, so each run trained on 2,048 fixed samples repeated 35 times instead of 71,680 varied ones.</li>
+</ul>
+<p>The label check mattered most. On one group of 40 frames, two methods built on different ideas each counted one sheet more than the label on all 40. A third, which uses no labels at all, did the same on 18 of the 20 frames it could read. In another scene the images show about 105 lines where the hand count says 100. Frames like these most likely set the ceiling for every model, so tuning on them would teach the model the label's mistake.</p>
+
+<div class="cols">
+<section>
+<h2>What I took from it</h2>
+<p>Agents make experiments cheap, so the scarce thing is a fair test. A locked set can only be spent once, and I spent mine on one method. I would plan which method gets it before any agent starts.</p>
+<p>The photo matters more than the code. In matched sessions, stacks pressed flat were counted exactly in 62 of 67 frames, and unpressed stacks in 49 of 65. A dark cover on top of the stack fixed a top sheet that the software kept missing.</p>
+<p>The next test needs a count that comes from outside every method and every label. My plan is to weigh each stack against a reference of 10 sheets before photographing it, then run the best versions once on those photos.</p>
+</section>
+<section>
+<h2>Limits</h2>
+<p>The data set is small. On 187 images from cameras the model never saw, the two best neural versions differ by 2 images, while one version's three training seeds scored 159, 166 and 176. A gap between versions that small is noise. The agents looked at some sets while building methods, so I report those numbers with that caveat. The labels themselves are uncertain in a few scenes, which is the reason for the weighing step.</p>
+</section>
+</div>
+</main>
+
+<footer>
+<div class="wrap">SametAtas · <a href="https://github.com/SametAtas">github.com/SametAtas</a></div>
+</footer>
+
+<script>
+{
+const rows=[["Current counter",116,1],["Method 1: joint boundary fit",91],["Method 2: end interval rule",106],["Method 3: end face width rule",99],["Method 4: averaged strips",96]];
+const draw=(id,list,max)=>{document.getElementById(id).innerHTML=list.map(([l,n,b])=>`<div class="row${b?" base":""}"><span>${l}</span><div class="track"><div class="fill" style="width:${(n/max*100).toFixed(1)}%"></div></div><span class="n">${n}</span></div>`).join("")};
+draw("bars",rows,169);
+draw("dlbars",[["Best model, three seeds voting",176,1],["Attention model",176],["Attention, reweighted loss",173],["Real plus 30% synthetic data",169],["Newer attention model",165],["First model, three seeds voting",161],["Synthetic data only",28]],187);
+}
+</script>
+</body>
+</html>
