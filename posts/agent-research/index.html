@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I run research with several AI agents without fooling myself</title>
-<meta name="claude:search" content="A research blog post about running computer vision experiments with several AI coding agents under strict rules: pre-registration, code frozen by hash, locked test sets and paired McNemar tests. It reads like a short workshop paper with a workflow diagram, result bars and a key figure. Also a portfolio or project page.">
-<meta name="author" content="SametAtas">
+<meta name="author" content="Abdulsamet Atas">
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
 <meta name="description" content="Six rules for running computer vision research with several AI coding agents, and what happened when most new methods lost a fair test.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-<div class="site"><div class="wrap"><a href="../../">SametAtas</a><nav><a href="../../">Posts</a> · <a href="../../about/">About</a> · <a href="https://github.com/SametAtas">GitHub</a></nav></div></div>
+<nav class="topbar"><div class="wrap"><a class="home" href="../../#about-me">Abdulsamet Atas</a><a href="../../#news">News</a><a href="../../#projects">Projects</a><a href="../../#posts">Posts</a><a href="../../#education">Education</a><a href="../../#work-experience">Experience</a><button type="button" class="theme-toggle" aria-label="Switch between light and dark mode" title="Light or dark mode"><span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button></div></nav>
 <header class="wrap">
 <h1>How I run research with several AI agents without fooling myself</h1>
-<p class="by">By <a href="https://github.com/SametAtas">SametAtas</a> · M.S. student in AI, National Taiwan University of Science and Technology · December 2026</p>
+<p class="by">By <a href="https://github.com/SametAtas">Abdulsamet Atas</a> · M.S. student in AI, National Taiwan University of Science and Technology · December 2026</p>
 <p class="lead">Over the last few weeks I ran several AI coding agents on one computer vision problem. They produced new counting methods faster than I could check them. A few simple rules kept the results trustworthy. Under those rules, most of the new methods lost to the counter I already had.</p>
 </header>
 
@@ -25,7 +23,7 @@
 <div class="scroll"><svg viewBox="0 0 1200 300" role="img" aria-labelledby="wf-t">
 <title id="wf-t">Workflow: each agent works in its own folder, then a method passes through pre-registration, a hash freeze, one run on a locked set and a paired test before it reaches the clean branch</title>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<g font-family="Inter,sans-serif" font-size="17" fill="currentColor" stroke="none">
+<g font-family="Trebuchet MS,Helvetica,sans-serif" font-size="17" fill="currentColor" stroke="none">
 <g stroke="currentColor" stroke-width="1.5" fill="none">
 <rect x="10" y="30" width="190" height="64" rx="8"/>
 <rect x="10" y="118" width="190" height="64" rx="8"/>
@@ -33,7 +31,7 @@
 <rect x="270" y="98" width="190" height="104" rx="8"/>
 <rect x="510" y="98" width="190" height="104" rx="8"/>
 <rect x="750" y="98" width="190" height="104" rx="8"/>
-<rect x="990" y="98" width="200" height="104" rx="8" stroke="#00a862" stroke-width="3"/>
+<rect x="990" y="98" width="200" height="104" rx="8" style="stroke:var(--accent)" stroke-width="3"/>
 <path d="M200 62 C235 62 235 150 268 150" marker-end="url(#ar)"/>
 <path d="M200 150 L268 150" marker-end="url(#ar)"/>
 <path d="M200 238 C235 238 235 150 268 150" marker-end="url(#ar)"/>
@@ -126,7 +124,7 @@
 </main>
 
 <footer>
-<div class="wrap">SametAtas · <a href="https://github.com/SametAtas">github.com/SametAtas</a></div>
+<div class="wrap">Abdulsamet Atas · <a href="https://github.com/SametAtas">github.com/SametAtas</a></div>
 </footer>
 
 <script>
@@ -137,5 +135,6 @@ draw("bars",rows,169);
 draw("dlbars",[["Best model, three seeds voting",176,1],["Attention model",176],["Attention, reweighted loss",173],["Real plus 30% synthetic data",169],["Newer attention model",165],["First model, three seeds voting",161],["Synthetic data only",28]],187);
 }
 </script>
+<script>(function(){var bs=document.querySelectorAll('.theme-toggle');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){var h=document.documentElement,t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}})}})();</script>
 </body>
 </html>
