@@ -1,12 +1,19 @@
 # SametAtas.github.io
 
-Research notes by SametAtas, served with GitHub Pages at https://sametatas.github.io.
+My personal site, served with GitHub Pages at https://sametatas.github.io.
 
 ## Layout
 
-- `index.html`: home page with the list of posts
+- `index.html`: the home page
 - `posts/<name>/index.html`: one folder per post
-- `assets/style.css`: shared style for every page
+- `assets/css/main.css`: styles for the home page
+- `assets/style.css`: styles for the posts and the 404 page
 - `404.html`: page shown for a missing address
 
-To add a post, make a new folder under `posts/` and add one entry to the list in `index.html`.
+To add a post, make a new folder under `posts/` and add one entry to the Posts section in `index.html`.
+
+## Credits
+
+- The layout is built on [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io) by Yi Ren, under the MIT License (see `LICENSE-AcadHomepage`). It builds on Minimal Mistakes by Michael Rose.
+- Icons come from Font Awesome Free.
+- The text font is Source Sans 3, under the SIL Open Font License (see `assets/fonts/source-sans-3-LICENSE.txt`).
